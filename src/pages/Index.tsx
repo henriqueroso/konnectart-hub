@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { CategoryCard } from "@/components/CategoryCard";
@@ -129,7 +130,7 @@ const Index = () => {
       {/* Categories Section */}
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mb-12 text-center">
+          <div className="mb-12 text-center animate-fade-up">
             <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
               Explore por Categoria
             </h2>
@@ -139,8 +140,14 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((category) => (
-              <CategoryCard key={category.title} {...category} />
+            {categories.map((category, index) => (
+              <div 
+                key={category.title}
+                className="animate-fade-up"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <CategoryCard {...category} />
+              </div>
             ))}
           </div>
         </div>
@@ -149,7 +156,7 @@ const Index = () => {
       {/* Featured Artists Section */}
       <section className="bg-muted py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mb-12 flex items-center justify-between">
+          <div className="mb-12 flex items-center justify-between animate-fade-up">
             <div>
               <h2 className="mb-2 text-3xl font-bold text-foreground md:text-4xl">
                 Artistas em Destaque
@@ -158,14 +165,24 @@ const Index = () => {
                 Conheça alguns dos nossos talentos mais requisitados
               </p>
             </div>
-            <Button variant="outline" className="hidden md:flex">
-              Ver Todos
+            <Button 
+              variant="outline" 
+              className="hidden md:flex hover:scale-105 transition-transform"
+              asChild
+            >
+              <Link to="/explore">Ver Todos</Link>
             </Button>
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredArtists.map((artist) => (
-              <ArtistCard key={artist.id} {...artist} />
+            {featuredArtists.map((artist, index) => (
+              <div 
+                key={artist.id}
+                className="animate-fade-up"
+                style={{ animationDelay: `${index * 0.15}s` }}
+              >
+                <ArtistCard {...artist} />
+              </div>
             ))}
           </div>
         </div>
@@ -174,7 +191,7 @@ const Index = () => {
       {/* How It Works Section */}
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mb-12 text-center">
+          <div className="mb-12 text-center animate-fade-up">
             <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
               Como Funciona
             </h2>
@@ -184,8 +201,8 @@ const Index = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div className="text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-secondary">
+            <div className="text-center animate-fade-up" style={{ animationDelay: "0.2s" }}>
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-secondary hover:scale-110 transition-transform cursor-pointer">
                 <span className="text-2xl font-bold text-secondary-foreground">1</span>
               </div>
               <h3 className="mb-2 text-xl font-semibold text-foreground">Busque e Explore</h3>
@@ -194,8 +211,8 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-accent">
+            <div className="text-center animate-fade-up" style={{ animationDelay: "0.4s" }}>
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-accent hover:scale-110 transition-transform cursor-pointer">
                 <span className="text-2xl font-bold text-accent-foreground">2</span>
               </div>
               <h3 className="mb-2 text-xl font-semibold text-foreground">Contrate com Segurança</h3>
@@ -204,8 +221,8 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-primary">
+            <div className="text-center animate-fade-up" style={{ animationDelay: "0.6s" }}>
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-primary hover:scale-110 transition-transform cursor-pointer">
                 <span className="text-2xl font-bold text-primary-foreground">3</span>
               </div>
               <h3 className="mb-2 text-xl font-semibold text-foreground">Avalie a Experiência</h3>
