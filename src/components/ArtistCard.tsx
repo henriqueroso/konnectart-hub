@@ -28,13 +28,14 @@ export const ArtistCard = ({
 }: ArtistCardProps) => {
   return (
     <Link to={`/artist/${id}`}>
-      <Card className="group overflow-hidden transition-all hover:shadow-xl">
-        <div className="aspect-square overflow-hidden">
+      <Card className="group overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+        <div className="aspect-square overflow-hidden relative">
           <img
             src={portfolioPreview}
             alt={artisticName || name}
-            className="h-full w-full object-cover transition-transform group-hover:scale-110"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </div>
         <CardContent className="p-4">
           <div className="mb-3 flex items-start justify-between">
